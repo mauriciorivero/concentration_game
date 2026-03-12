@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEURAL FOCUS — VISION PROTOCOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Scanline overlay -->
+  <div class="scanline-overlay"></div>
+  <!-- Animated grid background -->
+  <div class="grid-bg"></div>
+
+  <!-- APP BAR -->
+  <div class="app-bar">
+    <span class="material-icons-round app-bar-icon">visibility</span>
+    <span class="app-bar-title">NEURAL <span class="accent">//</span> FOCUS</span>
+    <span class="app-bar-subtitle">
+      <span class="status-dot"></span>
+      LOCATE TARGET · VISUAL SCAN ACTIVE
+    </span>
+  </div>
+
+  <div class="main-container">
+
+    <!-- INSTRUCTIONS -->
+    <div class="instructions-card">
+      <span class="material-icons-round">info</span>
+      <span class="instructions-text">
+        <strong>&gt; OBJECTIVE:</strong> Locate and click the single <strong>yellow circle</strong> among 31 moving figures. You have 3 minutes. Target speed fluctuates at timed intervals.
+      </span>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">&gt; Time Remaining</span>
+        <span class="stat-value timer" id="timerDisplay">3:00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">&gt; Attempts</span>
+        <span class="stat-value" id="attemptsDisplay">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">&gt; Status</span>
+        <span class="stat-value" id="statusDisplay" style="font-size:0.78rem; padding-top:6px; color: var(--text-muted);">STANDBY</span>
+      </div>
+    </div>
+
+    <!-- GAME BOX -->
+    <div class="game-wrapper">
+      <div class="game-box" id="gameBox">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Speed indicator (shown during game) -->
+        <div class="speed-indicator" id="speedIndicator" style="display:none;">
+          <div class="speed-dot"></div>
+          <span>TRACKING ACTIVE</span>
+        </div>
+
+        <!-- START OVERLAY -->
+        <div class="overlay" id="startOverlay">
+          <span class="overlay-eyebrow">// VISION PROTOCOL</span>
+          <span class="material-icons-round overlay-icon">search</span>
+          <div class="overlay-title">Neural Focus Training</div>
+          <div class="overlay-subtitle">
+            31 figures will appear: squares, circles and triangles in blue, purple, red and green.<br><br>
+            Mission: locate the <strong>single yellow circle</strong> and click on it.
+          </div>
+          <button class="btn-filled" id="startBtn">
+            <span class="material-icons-round">play_arrow</span>
+            <span>INITIATE SCAN</span>
+          </button>
+        </div>
+
+        <!-- SUCCESS OVERLAY -->
+        <div class="overlay hidden" id="successOverlay">
+          <span class="overlay-eyebrow">// TARGET ACQUIRED</span>
+          <span class="material-icons-round overlay-icon">check_circle</span>
+          <div class="overlay-title">Target Located</div>
+          <div class="overlay-subtitle">Yellow circle successfully identified and locked.</div>
+          <div class="overlay-result">
+            <span class="result-label">Time Elapsed</span>
+            <div class="result-time" id="resultTime">0:00</div>
+          </div>
+          <div class="overlay-attempts" id="attemptsResult"></div>
+          <button class="btn-filled" id="restartBtnSuccess">
+            <span class="material-icons-round">refresh</span>
+            <span>RESTART PROTOCOL</span>
+          </button>
+        </div>
+
+        <!-- FAIL OVERLAY -->
+        <div class="overlay hidden" id="failOverlay">
+          <span class="overlay-eyebrow" style="color: var(--magenta); text-shadow: var(--glow-magenta);">// CONNECTION LOST</span>
+          <span class="material-icons-round overlay-icon" style="color: var(--magenta); filter: drop-shadow(0 0 12px rgba(255, 0, 200, 0.8));">timer_off</span>
+          <div class="overlay-title" style="text-shadow: var(--glow-magenta);">Session Expired</div>
+          <div class="overlay-subtitle">Target not located within the time window.</div>
+          <div class="overlay-result fail">
+            <span class="result-label">Attempts Made</span>
+            <div class="result-time" id="failAttempts">0</div>
+          </div>
+          <button class="btn-filled btn-danger" id="restartBtnFail">
+            <span class="material-icons-round">refresh</span>
+            <span>RETRY PROTOCOL</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOUND TOAST -->
+  <div class="found-toast" id="foundToast">
+    <span class="material-icons-round">emoji_events</span>
+    TARGET ACQUIRED // SIGNAL LOCKED
+  </div>
+
+  <script src="js/logic.js"></script>
+</body>
+</html>
